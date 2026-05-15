@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #1A1512;
+  color: #F5F0E8;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+  color: #F5F0E8;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1512;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A0883E;
+}
+
+.parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.text-shadow-lg {
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.gradient-overlay {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(26, 21, 18, 0.6) 50%,
+    rgba(26, 21, 18, 1) 100%
+  );
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #C9A84C 0%, #F5F0E8 50%, #C9A84C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(201, 168, 76, 0.1);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(201, 168, 76, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-worn {
+  background-color: #1A1512;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(139, 0, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+
+.old-manila-skyline {
+  position: absolute;
+  inset: 0;
+  background:
+    /* church bell tower left */
+    linear-gradient(180deg,
+      transparent 40%,
+      #2C1810 40%, #2C1810 55%,
+      transparent 55%
+    ) 8% 100% / 3% 35% no-repeat,
+    linear-gradient(180deg,
+      transparent 42%,
+      #2C1810 42%, #2C1810 56%,
+      transparent 56%
+    ) 9.5% 100% / 5% 32% no-repeat,
+    linear-gradient(180deg,
+      transparent 45%,
+      #2C1810 45%, #2C1810 58%,
+      transparent 58%
+    ) 11% 100% / 2% 28% no-repeat,
+    linear-gradient(90deg,
+      #2C1810 0%, transparent 100%
+    ) 8% 44% / 6% 3px no-repeat,
+    linear-gradient(90deg,
+      transparent 40%, #2C1810 40%, #2C1810 44%, transparent 44%
+    ) 8% 47% / 2px 12% no-repeat,
+    /* church dome center */
+    radial-gradient(ellipse 6% 8% at 50% 48%, #2C1810 0%, #2C1810 100%, transparent 100%),
+    /* small colonial buildings left */
+    linear-gradient(180deg, transparent 54%, #231B16 54%, #231B16 62%, transparent 62%) 18% 100% / 7% 18% no-repeat,
+    linear-gradient(180deg, transparent 58%, #231B16 58%, #231B16 65%, transparent 65%) 26% 100% / 5% 15% no-repeat,
+    linear-gradient(180deg, transparent 52%, #231B16 52%, #231B16 60%, transparent 60%) 32% 100% / 6% 20% no-repeat,
+    /* colonial buildings right */
+    linear-gradient(180deg, transparent 56%, #231B16 56%, #231B16 63%, transparent 63%) 60% 100% / 6% 16% no-repeat,
+    linear-gradient(180deg, transparent 50%, #231B16 50%, #231B16 58%, transparent 58%) 68% 100% / 8% 22% no-repeat,
+    linear-gradient(180deg, transparent 53%, #231B16 53%, #231B16 61%, transparent 61%) 78% 100% / 5% 18% no-repeat,
+    linear-gradient(180deg, transparent 48%, #231B16 48%, #231B16 57%, transparent 57%) 85% 100% / 7% 24% no-repeat,
+    /* another bell tower right */
+    linear-gradient(180deg,
+      transparent 44%, #2C1810 44%, #2C1810 58%,
+      transparent 58%
+    ) 92% 100% / 3% 28% no-repeat,
+    linear-gradient(180deg,
+      transparent 47%, #2C1810 47%, #2C1810 59%,
+      transparent 59%
+    ) 93.5% 100% / 5% 26% no-repeat,
+    /* palm tree silhouettes */
+    radial-gradient(ellipse 2% 15% at 15% 60%, #1A1512 0%, transparent 100%),
+    radial-gradient(ellipse 2% 12% at 22% 62%, #1A1512 0%, transparent 100%),
+    radial-gradient(ellipse 2% 10% at 55% 58%, #1A1512 0%, transparent 100%),
+    /* base gradient - old photograph sepia sky */
+    linear-gradient(180deg,
+      #3D2B1F 0%,
+      #5C3D2E 15%,
+      #8B6914 30%,
+      #A0782C 40%,
+      #8B6914 50%,
+      #5C3D2E 65%,
+      #2C1810 80%,
+      #1A1512 100%
+    );
+}
+
+.old-manila-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    transparent 30%,
+    rgba(26, 21, 18, 0.3) 60%,
+    rgba(26, 21, 18, 0.8) 90%,
+    rgba(26, 21, 18, 1) 100%
+  );
+  pointer-events: none;
+}
+
+.old-manila-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
+}
+
+.old-manila-light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 30% at 30% 35%, rgba(201, 168, 76, 0.08) 0%, transparent 100%),
+    radial-gradient(ellipse 30% 20% at 70% 40%, rgba(201, 168, 76, 0.05) 0%, transparent 100%);
+  pointer-events: none;
+  animation: lightShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes lightShift {
+  0% {
+    opacity: 0.6;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(20px);
+  }
+}
+
+@media (max-width: 768px) {
+  .parallax {
+    background-attachment: scroll;
+  }
+}
